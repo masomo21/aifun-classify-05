@@ -67,7 +67,11 @@ def visualize_decision_boundary(X: np.array, y: np.array, model: DecisionTreeCla
     """
     x_min, x_max = X[:, 0].min() - 1, X[:, 0].max() + 1
     y_min, y_max = X[:, 1].min() - 1, X[:, 1].max() + 1
-    xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1), np.arange(y_min, y_max, 0.1))
+    # A fixed number of grid points per axis (not a fixed step), so memory use stays
+    # the same whatever the scale of the features: 300 x 300 = 90,000 points at most.
+    # (A step of 0.1 over a 0-1000 range would mean about 100 million points.)
+    grid_points = 300
+    xx, yy = np.meshgrid(np.linspace(x_min, x_max, grid_points), np.linspace(y_min, y_max, grid_points))
 
     Z = model.predict(np.c_[xx.ravel(), yy.ravel()])
     Z = Z.reshape(xx.shape)
